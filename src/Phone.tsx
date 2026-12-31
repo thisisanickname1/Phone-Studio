@@ -63,6 +63,7 @@ import {
 import { getApp, type AppPlugin } from "./registry";
 import {
   initialRuntime,
+  resolveMedia,
   safeMedia,
   type Work,
   type Item,
@@ -698,8 +699,9 @@ function PhoneRuntime({
                   const record = work.data.phone?.find(
                     (i) => i.id === s.incomingCall?.target,
                   );
-                  return record?.kind === "audio" && safeMedia(record.media) ? (
-                    <audio controls src={safeMedia(record.media)} />
+                  return record?.kind === "audio" &&
+                    resolveMedia(record.media) ? (
+                    <audio controls src={resolveMedia(record.media)} />
                   ) : (
                     <p>这是一通虚构来电。</p>
                   );
@@ -905,7 +907,7 @@ function AppSearch({
   );
 }
 function Media({ item }: { item: Item }) {
-  const src = safeMedia(item.media);
+  const src = resolveMedia(item.media);
   return src ? (
     item.kind === "audio" ? (
       <audio controls src={src} />

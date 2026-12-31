@@ -230,6 +230,10 @@ const DATA_MEDIA_PATTERN =
 const LOCAL_AVATAR_PATTERN =
   /^avatars\/[a-zA-Z0-9_-]+\.(?:png|jpe?g|webp|gif)$/i;
 
+// 支持 public/audio/ 目录中的本地音频
+const LOCAL_AUDIO_PATTERN =
+  /^audio\/[a-zA-Z0-9_-]+\.(?:mp3|wav|ogg|m4a|webm)$/i;
+
 export function safeMedia(value: string) {
   if (DATA_MEDIA_PATTERN.test(value)) {
     return value;
@@ -239,5 +243,18 @@ export function safeMedia(value: string) {
     return value;
   }
 
+  if (LOCAL_AUDIO_PATTERN.test(value)) {
+    return value;
+  }
+
   return "";
+}
+
+export function resolveMedia(value: string) {
+  const safe = safeMedia(value);
+  if (!safe) return "";
+  if (safe.startsWith("avatars/") || safe.startsWith("audio/")) {
+    return `${import.meta.env.BASE_URL}${safe}`;
+  }
+  return safe;
 }

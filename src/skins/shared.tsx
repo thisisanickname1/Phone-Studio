@@ -8,7 +8,7 @@ import {
 } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import type { SkinProps } from "../AppSkins";
-import { safeMedia, type Item } from "../schema";
+import { resolveMedia, safeMedia, type Item } from "../schema";
 export type Props = SkinProps;
 export const meta = (
   i: Pick<Item, "meta"> | undefined,
@@ -128,7 +128,7 @@ export function Media({
   item: Item;
   className?: string;
 }) {
-  const src = safeMedia(item.media);
+  const src = resolveMedia(item.media);
   return src ? (
     item.kind === "audio" ? (
       <audio className={className} controls src={src} />

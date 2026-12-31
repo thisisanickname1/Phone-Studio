@@ -31,7 +31,7 @@ import {
   Layers,
   ShoppingBag,
 } from "lucide-react";
-import { safeMedia, type Item, type UiValue } from "./schema";
+import { resolveMedia, safeMedia, type Item, type UiValue } from "./schema";
 
 export type SkinProps = {
   ui?: Record<string, UiValue>;
@@ -81,7 +81,7 @@ function Avatar({
 }
 
 function ItemMedia({ item }: { item: Item }) {
-  const src = safeMedia(item.media);
+  const src = resolveMedia(item.media);
   return src ? (
     item.kind === "audio" ? (
       <audio controls src={src} />

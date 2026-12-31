@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import type { SkinProps } from "./AppSkins";
-import { safeMedia, type Item } from "./schema";
+import { resolveMedia, type Item } from "./schema";
 import { useSkinState } from "./skinState";
 export function useTrack(
   p: SkinProps,
@@ -52,7 +52,7 @@ export function AudioPlayer({ p, item }: { p: SkinProps; item: Item }) {
     <audio
       ref={element}
       controls
-      src={safeMedia(item.media)}
+      src={resolveMedia(item.media)}
       aria-label={`播放${item.title}`}
       onTimeUpdate={(e) => {
         if (e.currentTarget.isConnected) commit(e.currentTarget.currentTime);
