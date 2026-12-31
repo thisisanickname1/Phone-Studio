@@ -115,6 +115,30 @@
             "additionalProperties": false
           }
         },
+        "lockCountdown": {
+          "type": "object",
+          "properties": {
+            "app": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 20
+            },
+            "label": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 40
+            },
+            "date": {
+              "type": "string",
+              "pattern": "^(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$"
+            }
+          },
+          "required": [
+            "label",
+            "date"
+          ],
+          "additionalProperties": false
+        },
         "notifications": {
           "type": "boolean"
         }
@@ -247,6 +271,16 @@
               "type": "string"
             }
           },
+          "groupNames": {
+            "default": {},
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
           "messages": {
             "type": "array",
             "items": {
@@ -369,6 +403,7 @@
           "app",
           "title",
           "participants",
+          "groupNames",
           "messages"
         ],
         "additionalProperties": false

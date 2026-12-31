@@ -19,6 +19,8 @@
 
 可在 `phone.wifiAccess` 中按 `wifiNetworks` 的网络名称配置虚构 `password`。开启 `teacherOnly` 的网络会在密码正确后显示教师认证页。该页为作品内模拟，教师认证固定失败。
 
+可在 `phone.lockCountdown` 中配置按手机当前日期动态计算的锁屏倒计时通知（`app` 默认为 `日历`，`label` 为事件名称，`date` 为 `MM-DD`）。当 `phone.date` 或剧情事件修改日期时，剩余天数会自动更新。
+
 测试step支持event/target、password、advanceMs、choose。测试是指定路径的可达性证据，不是对任意用户自定义条件的数学穷举证明。未知密码、隐藏内容、悬空引用、无测试结局会失败。
 
 媒体仅支持safeMedia允许的内嵌data URL格式。禁止HTML/JS脚本；富文本为安全结构化JSON。作品脚本是公开静态数据，谜题密码不属于安全保密机制。

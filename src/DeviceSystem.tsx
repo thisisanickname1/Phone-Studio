@@ -121,6 +121,7 @@ export function DeviceLock({
                 compact
                 notices={notices}
                 apps={work.apps}
+                date={work.phone.date}
                 onOpen={open}
                 onDismiss={onDismiss}
               />

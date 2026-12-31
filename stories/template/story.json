@@ -26,6 +26,11 @@
       "S城一高": { "password": "OnlyForTeachersHaha", "teacherOnly": true },
       "S城一高_图书馆": { "password": "PretendingToStudy" },
       "闹麻麻小卖部": { "password": "NoFreeWiFiHere" }
+    },
+    "lockCountdown": {
+      "app": "日历",
+      "label": "生日01/01",
+      "date": "01-01"
     }
   },
   "installedApps": [

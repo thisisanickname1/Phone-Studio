@@ -124,6 +124,14 @@ export const workSchema = z.object({
           .strict(),
       )
       .optional(),
+    lockCountdown: z
+      .object({
+        app: z.string().trim().min(1).max(20).optional(),
+        label: z.string().trim().min(1).max(40),
+        date: z.string().regex(/^(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/),
+      })
+      .strict()
+      .optional(),
     notifications: z.boolean(),
   }),
   apps: z

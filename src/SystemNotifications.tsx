@@ -3,25 +3,57 @@ import { motion } from "motion/react";
 import { X } from "lucide-react";
 import { AppArtwork } from "./AppArtwork";
 import type { Work } from "./schema";
+export function daysUntilAnnualDate(
+  currentDate: string | undefined,
+  monthDay: string,
+): number | null {
+  const currentMatch = /^(\d{4})-(\d{2})-(\d{2})$/.exec(currentDate ?? "");
+  const targetMatch = /^(\d{2})-(\d{2})$/.exec(monthDay);
+  if (!currentMatch || !targetMatch) return null;
+  const year = Number(currentMatch[1]);
+  const month = Number(currentMatch[2]);
+  const day = Number(currentMatch[3]);
+  const targetMonth = Number(targetMatch[1]);
+  const targetDay = Number(targetMatch[2]);
+  const currentUtc = Date.UTC(year, month - 1, day);
+  let targetUtc = Date.UTC(year, targetMonth - 1, targetDay);
+  if (targetUtc < currentUtc) {
+    targetUtc = Date.UTC(year + 1, targetMonth - 1, targetDay);
+  }
+  return Math.round((targetUtc - currentUtc) / 86_400_000);
+}
+export function formatLockCountdown(
+  countdown: Work["phone"]["lockCountdown"],
+  currentDate: string | undefined,
+): string | null {
+  if (!countdown) return null;
+  const days = daysUntilAnnualDate(currentDate, countdown.date);
+  if (days === null) return null;
+  const app = countdown.app || "日历";
+  if (days === 0) return `${app}: 今天是 ${countdown.label}`;
+  return `${app}: 距离 ${countdown.label} 还有 ${days} 天`;
+}
 export function notificationContent(text: string, apps: Work["apps"]) {
   const separator = text.search(/[:：]/);
   const sender = separator > 0 ? text.slice(0, separator) : "信息";
   const app = apps.find((a) => a.name === sender);
   return {
     title: sender,
-    body: separator > 0 ? text.slice(separator + 1) : text,
+    body: separator > 0 ? text.slice(separator + 1).trim() : text,
     appId: app?.id ?? "messages",
   };
 }
 export function SystemNotifications({
   notices,
   apps,
+  date,
   onOpen,
   onDismiss,
   compact = false,
 }: {
   notices: string[];
   apps: Work["apps"];
+  date?: string;
   onOpen: () => void;
   onDismiss: (index: number) => void;
   compact?: boolean;
@@ -55,7 +87,7 @@ export function SystemNotifications({
             >
               <button className="notice-open" onClick={onOpen}>
                 <span className="notice-app-art">
-                  <AppArtwork id={n.appId} />
+                  <AppArtwork id={n.appId} date={date} />
                 </span>
                 <span className="notice-copy">
                   <strong>{n.title}</strong>

@@ -14,6 +14,7 @@ import { NativeDetail, nativeDetailApps } from "./ios/Details";
 import "./ios/details.css";
 import {
   SystemNotifications,
+  formatLockCountdown,
   notificationContent,
 } from "./SystemNotifications";
 import {
@@ -150,6 +151,7 @@ function PhoneRuntime({
   const [recent, setRecent] = useState<string[]>([]);
   const appSnapshots = useRef(new Map<string, HTMLElement>());
   const [banner, setBanner] = useState("");
+  const [countdownDismissed, setCountdownDismissed] = useState(false);
   const noticesSeen = useRef(0);
   const [contextApp, setContextApp] = useState("");
   const [{ scale: deviceScale, immersive }, setDeviceFit] = useState({
@@ -315,6 +317,16 @@ function PhoneRuntime({
     if (app && !work.apps.some((a) => a.id === app && a.installed)) setApp("");
   }, [app, work.apps]);
   const displayTime = creator ? work.phone.time : s.time || work.phone.time;
+  const currentDate = s.date || work.phone.date;
+  const countdownNotice = !countdownDismissed
+    ? formatLockCountdown(work.phone.lockCountdown, currentDate)
+    : null;
+  const displayNotices = countdownNotice
+    ? [countdownNotice, ...s.notifications]
+    : s.notifications;
+  useEffect(() => {
+    setCountdownDismissed(false);
+  }, [work.id, currentDate]);
   const startingBattery = work.phone.battery;
   const elapsedHours = creator ? 0 : Math.floor((s.elapsedMs ?? 0) / 3_600_000);
   const battery = Math.max(
@@ -332,13 +344,21 @@ function PhoneRuntime({
     }
     noticesSeen.current = count;
   }, [s.notifications.length, locked, work.phone.notifications]);
-  const dismissNotice = (index: number) =>
+  const dismissNotice = (index: number) => {
+    if (countdownNotice) {
+      if (index === 0) {
+        setCountdownDismissed(true);
+        return;
+      }
+      index -= 1;
+    }
     update({
       ...runtimeRef.current,
       notifications: runtimeRef.current.notifications.filter(
         (_, i) => i !== index,
       ),
     });
+  };
   if (!ready) return <div className="phone-loading">正在恢复进度…</div>;
   return (
     <div
@@ -471,7 +491,7 @@ function PhoneRuntime({
                     : work
                 }
                 time={displayTime}
-                notices={s.notifications}
+                notices={displayNotices}
                 onDismiss={dismissNotice}
                 pinOpen={pinOpen}
                 setPinOpen={setPinOpen}
@@ -605,10 +625,11 @@ function PhoneRuntime({
               {panel === "notification" ? (
                 <>
                   <h2>通知中心</h2>
-                  {work.phone.notifications && s.notifications.length ? (
+                  {work.phone.notifications && displayNotices.length ? (
                     <SystemNotifications
-                      notices={s.notifications}
+                      notices={displayNotices}
                       apps={work.apps}
+                      date={currentDate}
                       onOpen={() => {
                         setPanel("");
                         if (locked) beginUnlock();
