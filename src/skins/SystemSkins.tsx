@@ -513,24 +513,27 @@ export function CalendarSkin(p: Props) {
   return (
     <div className="catalog-skin native-calendar">
       <header className="calendar-ios-header">
-        <button
-          type="button"
-          className="calendar-back-btn"
-          aria-label="返回"
-          onClick={p.onBack}
-        >
-          <ChevronLeft size={21} />
-          <span>{year}</span>
-        </button>
+        {p.creator ? (
+          <button
+            type="button"
+            className="calendar-back-btn"
+            aria-label="返回"
+            onClick={p.onBack}
+          >
+            <ChevronLeft size={21} />
+          </button>
+        ) : (
+          <span className="calendar-header-spacer" aria-hidden="true" />
+        )}
         <div className="calendar-month-switcher">
           <button type="button" aria-label="上个月" onClick={() => move(-1)}>
-            <ChevronLeft size={16} />
+            <ChevronLeft size={17} />
           </button>
           <h2>
             {year}年{month + 1}月
           </h2>
           <button type="button" aria-label="下个月" onClick={() => move(1)}>
-            <ChevronRight size={16} />
+            <ChevronRight size={17} />
           </button>
         </div>
         <div className="calendar-header-actions">

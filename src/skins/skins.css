@@ -688,10 +688,13 @@
   font-weight: 500;
   justify-self: start;
 }
+.calendar-header-spacer {
+  display: block;
+}
 .calendar-month-switcher {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 6px;
 }
 .calendar-month-switcher h2 {
   font-size: 17px;
