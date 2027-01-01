@@ -93,6 +93,9 @@ describe("import and schema safety", () => {
     expect(safeMedia("avatars/xavi.jpg")).toBe("avatars/xavi.jpg");
     expect(safeMedia("audio/ezuoju.mp3")).toBe("audio/ezuoju.mp3");
     expect(safeMedia("audio/../secret.mp3")).toBe("");
+    expect(safeMedia("camera/viewfinder.jpg")).toBe("camera/viewfinder.jpg");
+    expect(safeMedia("photos/sample.jpg")).toBe("photos/sample.jpg");
+    expect(safeMedia("camera/../secret.jpg")).toBe("");
   });
   it("parses script and explains invalid lines", () => {
     const r = parseChat(

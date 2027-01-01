@@ -234,6 +234,10 @@ const LOCAL_AVATAR_PATTERN =
 const LOCAL_AUDIO_PATTERN =
   /^audio\/[a-zA-Z0-9_-]+\.(?:mp3|wav|ogg|m4a|webm)$/i;
 
+// 支持 public/camera/ 和 public/photos/ 目录中的本地图片
+const LOCAL_IMAGE_PATTERN =
+  /^(?:camera|photos)\/[a-zA-Z0-9_-]+\.(?:png|jpe?g|webp|gif)$/i;
+
 export function safeMedia(value: string) {
   if (DATA_MEDIA_PATTERN.test(value)) {
     return value;
@@ -247,13 +251,22 @@ export function safeMedia(value: string) {
     return value;
   }
 
+  if (LOCAL_IMAGE_PATTERN.test(value)) {
+    return value;
+  }
+
   return "";
 }
 
 export function resolveMedia(value: string) {
   const safe = safeMedia(value);
   if (!safe) return "";
-  if (safe.startsWith("avatars/") || safe.startsWith("audio/")) {
+  if (
+    safe.startsWith("avatars/") ||
+    safe.startsWith("audio/") ||
+    safe.startsWith("camera/") ||
+    safe.startsWith("photos/")
+  ) {
     return `${import.meta.env.BASE_URL}${safe}`;
   }
   return safe;

@@ -855,10 +855,11 @@
     "camera": [
       {
         "id": "test-item-camera",
-        "title": "测试内容",
-        "body": "这是一条测试内容。",
-        "sender": "测试用户",
-        "kind": "text",
+        "title": "相机",
+        "body": "",
+        "sender": "Hamza Abdelkarim",
+        "kind": "image",
+        "media": "camera/viewfinder.jpg",
         "meta": {}
       }
     ],
