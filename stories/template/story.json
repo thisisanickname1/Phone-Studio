@@ -407,7 +407,8 @@
           "sender": "娟子",
           "senderId": "juan-zi",
           "body": "薯片回家，我一口都没吃到！",
-          "time": "2026-09-24 12:17"
+          "time": "2026-09-24 12:17",
+          "avatar": "avatars/joan-garcia.jpg"
         },
         {
           "id": "potato-group-008",
@@ -421,7 +422,8 @@
           "sender": "鲨鱼驾到！",
           "senderId": "shark-arrives",
           "body": "就是就是，没事Pedri你想吃我给你买。",
-          "time": "2026-09-24 12:19"
+          "time": "2026-09-24 12:19",
+          "avatar": "avatars/ferran-torres.jpg"
         },
         {
           "id": "potato-group-010",
@@ -450,7 +452,8 @@
           "sender": "我爱吃汉堡",
           "senderId": "burger-lover",
           "body": "太阳打西边出来了？",
-          "time": "2026-09-24 12:25"
+          "time": "2026-09-24 12:25",
+          "avatar": "avatars/pau-cubarsi.jpg"
         },
         {
           "id": "potato-group-014",
@@ -465,7 +468,8 @@
           "sender": "巴巴尔德德",
           "senderId": "balde",
           "body": "纳尼？根本没人通知我！",
-          "time": "2026-09-24 12:33"
+          "time": "2026-09-24 12:33",
+          "avatar": "avatars/alejandro-balde.jpg"
         }
       ]
     },
@@ -509,7 +513,8 @@
           "sender": "阿诺埃塔两娃妈",
           "senderId": "anoeta-two-kids-mom",
           "body": "收到，老师，我回去一定好好说说Marc。",
-          "time": "2026-09-22 10:34"
+          "time": "2026-09-22 10:34",
+          "avatar": "avatars/mikel-oyarzabal.jpg"
         },
         {
           "id": "class-005",
@@ -775,7 +780,8 @@
           "sender": "C.espí",
           "senderId": "c-espi",
           "body": "我放的，从老家带过来的。",
-          "time": "2026-09-23"
+          "time": "2026-09-23",
+          "avatar": "avatars/carlos-espi.jpg"
         },
         {
           "id": "broadcast-014",
