@@ -728,16 +728,6 @@
   font-size: 16px;
   line-height: 1.45;
 }
-.ios18 .calendar-grid button {
-  font-size: 17px;
-  height: 42px;
-}
-.ios18 .calendar-grid > small {
-  font-size: 12px;
-}
-.ios18 .calendar-event strong {
-  font-size: 16px;
-}
 .ios18 .native-section {
   font-size: 13px;
 }

@@ -503,6 +503,13 @@ export function CalendarSkin(p: Props) {
   };
   const first = new Date(Date.UTC(year, month, 1)).getUTCDay(),
     days = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
+  const totalCells = Math.ceil((first + days) / 7) * 7;
+  const weeks = Array.from({ length: totalCells / 7 }, (_, weekIndex) =>
+    Array.from({ length: 7 }, (_, dayIndex) => {
+      const dayNumber = weekIndex * 7 + dayIndex - first + 1;
+      return dayNumber >= 1 && dayNumber <= days ? dayNumber : null;
+    }),
+  );
   return (
     <div className="catalog-skin native-calendar">
       <header className="calendar-ios-header">
@@ -551,32 +558,44 @@ export function CalendarSkin(p: Props) {
             ))}
           </div>
           <div className="calendar-grid">
-            {Array.from({ length: first }, (_, i) => (
-              <span key={"blank" + i} className="calendar-cell-blank" />
+            {weeks.map((week, weekIndex) => (
+              <div className="calendar-week-row" key={weekIndex}>
+                {week.map((dayNumber, colIndex) => {
+                  if (dayNumber === null) {
+                    return (
+                      <span
+                        key={`blank-${weekIndex}-${colIndex}`}
+                        className="calendar-cell-blank"
+                      />
+                    );
+                  }
+                  const cellDate = `${prefix}-${String(dayNumber).padStart(2, "0")}`;
+                  const hasEvent = p.items.some((x) =>
+                    x.time.startsWith(cellDate),
+                  );
+                  const isWeekend = colIndex === 0 || colIndex === 6;
+                  const isToday = cellDate === todayDate;
+                  return (
+                    <button
+                      type="button"
+                      className={[
+                        "calendar-day-cell",
+                        day === dayNumber ? "selected" : "",
+                        isToday ? "is-today" : "",
+                        isWeekend ? "is-weekend" : "",
+                      ]
+                        .filter(Boolean)
+                        .join(" ")}
+                      key={dayNumber}
+                      onClick={() => setDay(dayNumber)}
+                    >
+                      <span className="calendar-day-num">{dayNumber}</span>
+                      {hasEvent && <i className="calendar-day-dot" />}
+                    </button>
+                  );
+                })}
+              </div>
             ))}
-            {Array.from({ length: days }, (_, i) => {
-              const cellDate = `${prefix}-${String(i + 1).padStart(2, "0")}`;
-              const hasEvent = p.items.some((x) => x.time.startsWith(cellDate));
-              const isWeekend = (first + i) % 7 === 0 || (first + i) % 7 === 6;
-              const isToday = cellDate === todayDate;
-              return (
-                <button
-                  className={[
-                    "calendar-day-cell",
-                    day === i + 1 ? "selected" : "",
-                    isToday ? "is-today" : "",
-                    isWeekend ? "is-weekend" : "",
-                  ]
-                    .filter(Boolean)
-                    .join(" ")}
-                  key={i}
-                  onClick={() => setDay(i + 1)}
-                >
-                  <span className="calendar-day-num">{i + 1}</span>
-                  {hasEvent && <i className="calendar-day-dot" />}
-                </button>
-              );
-            })}
           </div>
         </div>
         <div className="calendar-agenda">
@@ -1223,7 +1242,7 @@ export function MapsSkin(p: Props) {
       />
       <div className="map-sheet">
         <div className="map-sheet-grabber" aria-hidden="true" />
-        <label className="map-search-field">
+        <div className="map-search-field">
           <Search size={16} />
           <input
             aria-label="搜索地点"
@@ -1232,7 +1251,7 @@ export function MapsSkin(p: Props) {
             onChange={(e) => setQ(e.target.value)}
           />
           <Mic size={16} className="map-search-mic" aria-hidden="true" />
-        </label>
+        </div>
         {schoolNeighborhood && (
           <div className="map-filter-pills" role="group" aria-label="地点分类">
             {categories.map((entry) => (
