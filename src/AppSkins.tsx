@@ -102,6 +102,11 @@ function whatsappDateLabel(date: string) {
   return parts ? `${Number(parts[1])}月${Number(parts[2])}日` : date;
 }
 
+function messageClockTime(time: string) {
+  const match = /\b(\d{2}:\d{2})$/.exec(time.trim());
+  return match ? match[1] : "";
+}
+
 function MessageList({
   items,
   creator,
@@ -123,6 +128,7 @@ function MessageList({
         const date = i.time.slice(0, 10);
         const previousDate =
           index > 0 ? items[index - 1].time.slice(0, 10) : "";
+        const clockTime = messageClockTime(i.time);
 
         return (
           <Fragment key={i.id}>
@@ -170,10 +176,13 @@ function MessageList({
                   i.body
                 )}
 
-                <small className={whatsapp ? undefined : "wx-message-time"}>
-                  {i.time.slice(-5)}{" "}
-                  {whatsapp && i.outgoing && <CheckCheck size={11} />}
-                </small>
+                {(clockTime || (whatsapp && i.outgoing)) && (
+                  <small className={whatsapp ? undefined : "wx-message-time"}>
+                    {clockTime}
+                    {clockTime && whatsapp && i.outgoing ? " " : ""}
+                    {whatsapp && i.outgoing && <CheckCheck size={11} />}
+                  </small>
+                )}
               </button>
 
               {!whatsapp && i.outgoing && (
@@ -429,7 +438,10 @@ export function WeChatSkin(p: SkinProps) {
                         <strong>{t}</strong>
                         <p>{last.body}</p>
                       </div>
-                      <time>{last.time.slice(-5)}</time>
+                      <time>
+                        {messageClockTime(last.time) ||
+                          whatsappDateLabel(last.time.slice(0, 10))}
+                      </time>
                     </button>
                   );
                 })}
@@ -726,7 +738,10 @@ export function WhatsAppSkin(p: SkinProps) {
                           <span>{last.body}</span>
                         </p>
                       </div>
-                      <time>{last.time.slice(-5)}</time>
+                      <time>
+                        {messageClockTime(last.time) ||
+                          whatsappDateLabel(last.time.slice(0, 10))}
+                      </time>
                     </button>
                   );
                 })}

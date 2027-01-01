@@ -636,6 +636,158 @@
           "time": "2026-10-03 16:29"
         }
       ]
+    },
+    {
+      "id": "whatsapp-group-broadcast-guardians",
+      "app": "whatsapp",
+      "title": "话筒野生监护人(楼广播群)(8)",
+      "participants": [
+        "owner",
+        "matvey-safonov",
+        "desire-doue",
+        "gordon",
+        "jude-b",
+        "mika-goods",
+        "c-espi",
+        "marc-bernal"
+      ],
+      "groupNames": {
+        "marc-bernal": "Marc"
+      },
+      "messages": [
+        {
+          "id": "broadcast-001",
+          "sender": "Matvey Safonov",
+          "senderId": "matvey-safonov",
+          "body": "@Désiré @Gordon 今天轮到你俩值班",
+          "time": "2026-09-22 12:21"
+        },
+        {
+          "id": "broadcast-002",
+          "sender": "Matvey Safonov",
+          "senderId": "matvey-safonov",
+          "body": "确认下今日播报内容和歌单",
+          "time": "2026-09-22 12:22"
+        },
+        {
+          "id": "broadcast-003",
+          "sender": "Désiré Doué",
+          "senderId": "desire-doue",
+          "body": "①天气 小雨 13°-16°",
+          "time": "2026-09-22 12:23"
+        },
+        {
+          "id": "broadcast-004",
+          "sender": "Désiré Doué",
+          "senderId": "desire-doue",
+          "body": "@Gordon 英文简报 about reading",
+          "time": "2026-09-22 12:24"
+        },
+        {
+          "id": "broadcast-005",
+          "sender": "Désiré Doué",
+          "senderId": "desire-doue",
+          "body": "② Désiré Doué 今日时事",
+          "time": "2026-09-22 12:25"
+        },
+        {
+          "id": "broadcast-006",
+          "sender": "Désiré Doué",
+          "senderId": "desire-doue",
+          "body": "③ 歌单：《Best friend》\n《So So》\n《Raindance》\n《JULY》\n《恶作剧》",
+          "time": "2026-09-22 12:25"
+        },
+        {
+          "id": "broadcast-007",
+          "sender": "Jude B",
+          "senderId": "jude-b",
+          "body": "？怎么还有《恶作剧》？都放了两天了吧？",
+          "time": "2026-09-22 12:31"
+        },
+        {
+          "id": "broadcast-008",
+          "sender": "Mika Goods",
+          "senderId": "mika-goods",
+          "body": "我也不知道为什么大家那么爱听，这是抽样调查结果.",
+          "time": "2026-09-22 12:32"
+        },
+        {
+          "id": "broadcast-009",
+          "sender": "Matvey Safonov",
+          "senderId": "matvey-safonov",
+          "body": "明天是@Jude B @C.espí",
+          "time": "2026-09-22 12:33"
+        },
+        {
+          "id": "broadcast-010",
+          "sender": "Matvey Safonov",
+          "senderId": "matvey-safonov",
+          "body": "你们也准备好，尽量不要重复",
+          "time": "2026-09-22 12:34"
+        },
+        {
+          "id": "broadcast-011",
+          "sender": "Matvey Safonov",
+          "senderId": "matvey-safonov",
+          "body": "@Jude B不要讲卡戴珊",
+          "time": "2026-09-22 12:35"
+        },
+        {
+          "id": "broadcast-012",
+          "sender": "Matvey Safonov",
+          "senderId": "matvey-safonov",
+          "body": "谁在广播室放的橙子？",
+          "time": "2026-09-23"
+        },
+        {
+          "id": "broadcast-013",
+          "sender": "C.espí",
+          "senderId": "c-espi",
+          "body": "我放的，从老家带过来的。",
+          "time": "2026-09-23"
+        },
+        {
+          "id": "broadcast-014",
+          "sender": "Jude B",
+          "senderId": "jude-b",
+          "body": "非常好吃",
+          "time": "2026-09-23"
+        },
+        {
+          "id": "broadcast-015",
+          "senderId": "owner",
+          "body": "😋",
+          "time": "2026-09-23"
+        },
+        {
+          "id": "broadcast-016",
+          "sender": "Marc",
+          "senderId": "marc-bernal",
+          "body": "Hermanoooo❤️❤️@C.espí",
+          "time": "2026-09-23"
+        },
+        {
+          "id": "broadcast-017",
+          "sender": "Mika Goods",
+          "senderId": "mika-goods",
+          "body": "🫰🏻the top",
+          "time": "2026-09-23"
+        },
+        {
+          "id": "broadcast-018",
+          "sender": "Désiré Doué",
+          "senderId": "desire-doue",
+          "body": "what a feeling🌟🌟",
+          "time": "2026-09-23"
+        },
+        {
+          "id": "broadcast-019",
+          "sender": "Matvey Safonov",
+          "senderId": "matvey-safonov",
+          "body": "不要欺负老年人，发一些看不懂的东西。",
+          "time": "2026-09-23"
+        }
+      ]
     }
   ],
   "content": {
