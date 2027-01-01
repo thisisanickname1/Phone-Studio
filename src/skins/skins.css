@@ -1474,36 +1474,39 @@
 }
 .map-street-label {
   position: absolute;
-  transform: translate(-50%, -50%);
   pointer-events: none;
   white-space: nowrap;
-  color: #706550;
+  color: #5b4d36;
   text-shadow:
-    0 0 3px #fff,
-    0 0 3px #fff;
+    0 0 2.5px rgba(255, 250, 232, 0.95),
+    0 0 2.5px rgba(255, 250, 232, 0.95);
   font-size: 9.5px;
   font-weight: 600;
+  letter-spacing: 0.1px;
   text-align: center;
+  z-index: 1;
 }
 .map-street-label > small {
   display: block;
-  font-size: 8px;
+  font-size: 8.5px;
   font-weight: 500;
-  opacity: 0.85;
+  opacity: 0.9;
 }
 .map-street-label[data-tone="water"] {
-  color: #2c6d91;
-  transform: translate(-50%, -50%) rotate(-23deg);
-}
-.map-street-label[data-tone="road-up"] {
-  transform: translate(-50%, -50%) rotate(-24deg);
-}
-.map-street-label[data-tone="road-down"] {
-  transform: translate(-50%, -50%) rotate(58deg);
+  color: #215b7d;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-shadow:
+    0 0 3px rgba(190, 228, 248, 0.95),
+    0 0 3px rgba(190, 228, 248, 0.95);
 }
 .map-street-label[data-tone="park"] {
-  color: #3a6a3f;
-  font-size: 11px;
+  color: #2f5e34;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-shadow:
+    0 0 3px rgba(226, 243, 218, 0.95),
+    0 0 3px rgba(226, 243, 218, 0.95);
 }
 .map-pin .catalog-avatar {
   width: 32px;

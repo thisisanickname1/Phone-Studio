@@ -65,6 +65,9 @@
   padding-top: var(--ios-safe-top);
   padding-bottom: var(--ios-safe-bottom);
 }
+.story-runtime [data-immersive] .phone-screen > .app-screen.skin-maps {
+  padding-top: 0;
+}
 .story-runtime [data-immersive] .phone-screen > .home-indicator {
   height: var(--ios-safe-bottom);
   padding-bottom: calc(8px + var(--extra-safe-bottom));
