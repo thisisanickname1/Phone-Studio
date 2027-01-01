@@ -981,6 +981,26 @@
         "media": "audio/congcongnian.mp3",
         "folder": "我的音乐",
         "meta": {}
+      },
+      {
+        "id": "music-song-xiayimiao",
+        "title": "下一秒",
+        "body": "好想能看到\n你嘴角微笑\n最好在下一秒\n好想能听到\n你轻声歌唱\n最好在下一秒\n爱上同一种口味的蛋糕\n不约而同哼唱一段曲调\n喜欢这样看你傻傻的笑\n好想能这样\n就白头到老\n最好从下一秒",
+        "sender": "张碧晨",
+        "kind": "audio",
+        "media": "audio/xiayimiao.mp3",
+        "folder": "我的音乐",
+        "meta": {}
+      },
+      {
+        "id": "music-song-qingqing",
+        "title": "轻轻",
+        "body": "我想你 轻轻地亲亲我\n想你 轻轻地亲亲我\n想你 轻轻地亲亲我\n轻轻地轻轻地亲亲我\n我想你轻轻 亲亲我 想你轻轻 抱抱我 想你轻轻地摸摸我轻轻地告诉我你真的好爱 我 轻轻地喊我",
+        "sender": "陈娴静",
+        "kind": "audio",
+        "media": "audio/qingqing.mp3",
+        "folder": "我的音乐",
+        "meta": {}
       }
     ],
     "maps": [
