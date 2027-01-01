@@ -1,198 +1,253 @@
-const mainRoads =
-  "M-12 176 H412 M-12 310 L67 296 Q111 283 154 295 L213 302 H412 M304 -12 L290 78 V144 L302 175 V260 L287 330 V472";
-
-const river =
-  "M79 -15 C76 81 97 113 128 151 S164 217 146 259 C134 299 108 323 108 374 S107 432 99 477";
-
-const localStreets = [
-  "M-12 65 L54 58 61 62 M135 69 L165 75 H412",
-  "M-12 130 H70 L102 147 M153 147 H412",
-  "M-12 243 L78 229 119 223 M180 205 H352",
-  "M-12 331 H91 M145 330 H412",
-  "M-12 400 H86 M127 405 H412",
-  "M48 -12 V60 L34 130 V239 L67 273 V330 L38 398 V472",
-  "M177 -12 V142 L192 176 V205 M164 302 V335 L181 380 V472",
-  "M251 -12 L241 76 V146 L261 176 V229 L252 258 V301 M247 330 V402 L232 472",
-  "M342 -12 V145 L355 176 V267 L333 330 V405 L360 472",
-].join(" ");
-
 const buildings: [number, number, number, number][] = [
-  [13, 21, 24, 15],
-  [111, 19, 21, 22],
-  [15, 90, 26, 17],
-  [51, 84, 20, 14],
-  [14, 148, 26, 15],
-  [49, 148, 39, 16],
-  [52, 190, 21, 22],
-  [82, 196, 21, 15],
-  [149, 22, 19, 30],
-  [189, 26, 45, 16],
-  [257, 22, 32, 23],
-  [193, 91, 37, 17],
-  [196, 115, 25, 19],
-  [255, 91, 23, 39],
-  [313, 24, 17, 26],
-  [354, 30, 32, 19],
-  [307, 91, 22, 37],
-  [355, 86, 26, 19],
-  [353, 116, 33, 16],
-  [316, 153, 24, 12],
-  [316, 197, 25, 24],
-  [366, 188, 27, 20],
-  [369, 218, 17, 26],
-  [314, 237, 27, 32],
-  [351, 266, 25, 19],
-  [367, 312, 21, 10],
-  [314, 342, 23, 24],
-  [348, 350, 36, 17],
-  [352, 381, 20, 14],
-  [196, 349, 32, 17],
-  [194, 375, 38, 15],
-  [259, 355, 15, 22],
-  [149, 350, 13, 22],
-  [200, 419, 24, 23],
-  [250, 420, 22, 26],
-  [289, 423, 26, 17],
-  [60, 419, 27, 16],
-  [16, 425, 25, 23],
+  [18, 22, 34, 18],
+  [64, 14, 28, 22],
+  [112, 20, 36, 18],
+  [168, 18, 30, 22],
+  [218, 26, 38, 18],
+  [278, 18, 32, 24],
+  [330, 24, 42, 20],
+  [16, 78, 32, 22],
+  [62, 72, 36, 20],
+  [120, 74, 30, 22],
+  [258, 78, 34, 22],
+  [314, 82, 38, 22],
+  [14, 146, 36, 20],
+  [64, 152, 28, 22],
+  [318, 152, 36, 22],
+  [364, 148, 26, 24],
+  [16, 228, 34, 22],
+  [62, 238, 30, 20],
+  [18, 294, 36, 22],
+  [70, 304, 32, 20],
+  [16, 366, 38, 22],
+  [72, 372, 34, 20],
+  [128, 382, 38, 20],
+  [324, 374, 36, 22],
 ];
 
 const campusBuildings: [number, number, number, number][] = [
-  [187, 217, 40, 12],
-  [176, 233, 13, 41],
-  [227, 233, 15, 16],
+  [214, 186, 48, 14],
+  [248, 206, 18, 42],
+  [226, 254, 44, 14],
 ];
 
+function ExtrudedBlock({
+  x,
+  y,
+  w,
+  h,
+  depth = 6,
+  roof = "#f2ede2",
+  side = "#ddd5c5",
+  stroke = "#d1c8b6",
+}: {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  depth?: number;
+  roof?: string;
+  side?: string;
+  stroke?: string;
+}) {
+  return (
+    <g>
+      <rect
+        x={x + 2}
+        y={y + depth + 1}
+        width={w}
+        height={h}
+        rx="2.5"
+        fill="#cfc6b5"
+        opacity="0.55"
+      />
+      <rect
+        x={x}
+        y={y + depth}
+        width={w}
+        height={h}
+        rx="2.2"
+        fill={side}
+        stroke={stroke}
+        strokeWidth="0.6"
+      />
+      <rect
+        x={x}
+        y={y}
+        width={w}
+        height={h}
+        rx="2.2"
+        fill={roof}
+        stroke={stroke}
+        strokeWidth="0.7"
+      />
+    </g>
+  );
+}
+
 const mapLabels = [
-  { name: "清水河", x: 24, y: 25, tone: "water" },
-  { name: "学府路", x: 48, y: 38.25 },
-  { name: "东门街", x: 76, y: 53 },
-  { name: "文苑路", x: 84, y: 65.5 },
-  { name: "人民公园", x: 19, y: 77, tone: "park" },
+  { name: "清水河 Qingshui River", x: 34, y: 27, tone: "water" },
+  { name: "学府路 Xuefu Rd.", x: 38, y: 34, tone: "road-up" },
+  { name: "东门街 Dongmen St.", x: 29, y: 69, tone: "road-down" },
+  { name: "文苑路 Wenyuan Rd.", x: 70, y: 64, tone: "road-up" },
+  { name: "人民公园", sub: "People's Park", x: 82, y: 78, tone: "park" },
 ];
 
 export function SchoolNeighborhood() {
   return (
     <>
-      <svg viewBox="0 0 400 460" preserveAspectRatio="none" aria-hidden="true">
-        <rect width="400" height="460" fill="#f2efe9" />
+      <svg viewBox="0 0 400 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect width="400" height="460" fill="#f2eee6" />
+
+        {/* Urban block shading */}
         <path
-          d="M0 68 87 61 119 150 110 220 0 249Z M143 72 241 79 242 145 159 144Z M274 180 351 180 351 282 301 294 259 283Z M154 336 285 338 271 404 134 402Z M306 0 H400 V146 H304Z"
-          fill="#eae5db"
+          d="M0 0 H400 V138 L0 236Z M0 278 L154 240 L214 390 L0 460Z"
+          fill="#ebe6dc"
+          opacity="0.65"
+        />
+
+        {/* People's Park (lower right, Apple Maps lush green) */}
+        <path
+          d="M236 334 L388 228 L412 246 V460 H208 L224 352Z"
+          fill="#cce7be"
         />
         <path
-          d="M0 250 111 229 126 280 96 322 90 393 0 393Z M130 414 175 418 178 460 H107Z M361 180 H400 V271 L379 266 360 241Z"
-          fill="#d3e9c8"
-        />
-        <path
-          d="M185 210 H250 L252 254 246 290 H167 L169 251Z"
-          fill="#e1ecd8"
-          stroke="#c3d7bc"
-          strokeWidth="1"
-        />
-        <path d={river} stroke="#c8e5f4" strokeWidth="36" fill="none" />
-        <path d={river} stroke="#a2d2ee" strokeWidth="26" fill="none" />
-        <path
-          d="M7 283 60 257 96 245 M65 330 L83 359 54 391 M8 368 36 352 83 359"
+          d="M256 368 Q318 320 384 300 M284 428 Q326 376 376 356 M324 344 Q338 398 312 454"
           fill="none"
-          stroke="#f4f8ee"
-          strokeWidth="2.8"
+          stroke="#e6f2dc"
+          strokeWidth="4"
           strokeLinecap="round"
         />
-        <g fill="#d5cfc3">
-          {buildings.map(([x, y, width, height]) => (
-            <rect
-              key={`s:${x}:${y}`}
-              x={x + 1.5}
-              y={y + 3}
-              width={width}
-              height={height}
-              rx="2.2"
-            />
-          ))}
-        </g>
-        <g fill="#ece7dd" stroke="#d5cfc3" strokeWidth="0.7">
-          {buildings.map(([x, y, width, height]) => (
-            <rect
-              key={`b:${x}:${y}`}
-              x={x}
-              y={y}
-              width={width}
-              height={height}
-              rx="2.2"
-            />
-          ))}
-        </g>
-        <g fill="#b8ccb6">
-          {campusBuildings.map(([x, y, width, height]) => (
-            <rect
-              key={`cs:${x}:${y}`}
-              x={x + 1.5}
-              y={y + 3}
-              width={width}
-              height={height}
-              rx="2.4"
-            />
-          ))}
-        </g>
-        <g fill="#dbe6d8" stroke="#bccdbc" strokeWidth="0.8">
-          {campusBuildings.map(([x, y, width, height]) => (
-            <rect
-              key={`cb:${x}:${y}`}
-              x={x}
-              y={y}
-              width={width}
-              height={height}
-              rx="2.4"
-            />
-          ))}
-        </g>
-        <rect
-          x="194"
-          y="254"
-          width="46"
-          height="25"
-          rx="12"
-          fill="#d98c7a"
-          stroke="#c87b69"
-          strokeWidth="0.8"
-        />
-        <rect
-          x="198"
-          y="258"
-          width="38"
-          height="17"
-          rx="8"
-          fill="#8cc485"
-          stroke="#e8f3e4"
-          strokeWidth="0.7"
-        />
-        <path d="M217 259 V274" stroke="#eef6eb" strokeWidth="0.8" />
-        <circle
-          cx="217"
-          cy="266.5"
-          r="3.2"
+        <ellipse cx="352" cy="396" rx="22" ry="12" fill="#a8d5f0" opacity="0.85" />
+
+        {/* Qingshui River (diagonal sky blue) */}
+        <path
+          d="M-20 198 C90 162 210 112 420 26"
+          stroke="#c7e4f6"
+          strokeWidth="42"
           fill="none"
-          stroke="#eef6eb"
-          strokeWidth="0.8"
         />
-        <g fill="none" strokeLinejoin="round" strokeLinecap="round">
-          <path d={localStreets} stroke="#dcd6ca" strokeWidth="7.5" />
-          <path d={localStreets} stroke="#ffffff" strokeWidth="5.2" />
-          <path d={mainRoads} stroke="#e0c788" strokeWidth="12.5" />
-          <path d={mainRoads} stroke="#fdebb4" strokeWidth="9.5" />
+        <path
+          d="M-20 198 C90 162 210 112 420 26"
+          stroke="#99cef0"
+          strokeWidth="31"
+          fill="none"
+        />
+
+        {/* S City No. 1 High School Campus */}
+        <path
+          d="M96 226 L238 158 L312 244 L178 338Z"
+          fill="#e2edd8"
+          stroke="#c7d9bc"
+          strokeWidth="1.2"
+        />
+
+        {/* 3D Extruded Neighborhood Buildings */}
+        {buildings.map(([x, y, w, h]) => (
+          <ExtrudedBlock key={`${x}:${y}`} x={x} y={y} w={w} h={h} />
+        ))}
+
+        {/* Campus 3D Teaching Buildings */}
+        {campusBuildings.map(([x, y, w, h]) => (
+          <ExtrudedBlock
+            key={`c:${x}:${y}`}
+            x={x}
+            y={y}
+            w={w}
+            h={h}
+            depth={7}
+            roof="#ebe6da"
+            side="#d4cdb9"
+            stroke="#c6bea9"
+          />
+        ))}
+
+        {/* Campus Terracotta Track & Green Football Pitch (angled like Apple Maps) */}
+        <g transform="translate(174 252) rotate(-31)">
+          <rect
+            x="-46"
+            y="-26"
+            width="92"
+            height="52"
+            rx="25"
+            fill="#d98e7c"
+            stroke="#c57b6a"
+            strokeWidth="1"
+          />
+          <rect
+            x="-41"
+            y="-21"
+            width="82"
+            height="42"
+            rx="20"
+            fill="none"
+            stroke="#e9b2a4"
+            strokeWidth="0.7"
+          />
+          <rect
+            x="-34"
+            y="-16"
+            width="68"
+            height="32"
+            rx="4"
+            fill="#8ac482"
+            stroke="#eef7eb"
+            strokeWidth="0.9"
+          />
+          <line x1="0" y1="-16" x2="0" y2="16" stroke="#eef7eb" strokeWidth="0.9" />
+          <circle cx="0" cy="0" r="6" fill="none" stroke="#eef7eb" strokeWidth="0.9" />
+          <rect x="-34" y="-8" width="9" height="16" fill="none" stroke="#eef7eb" strokeWidth="0.8" />
+          <rect x="25" y="-8" width="9" height="16" fill="none" stroke="#eef7eb" strokeWidth="0.8" />
         </g>
-        <g fill="#a6cf9a">
-          <circle cx="18" cy="315" r="5.5" />
-          <circle cx="32" cy="303" r="4.5" />
-          <circle cx="53" cy="321" r="4.5" />
-          <circle cx="70" cy="344" r="5.5" />
-          <circle cx="48" cy="367" r="4.5" />
-          <circle cx="67" cy="380" r="5.5" />
-          <circle cx="86" cy="371" r="4.5" />
+
+        {/* Small Basketball Courts next to track */}
+        <g transform="translate(208 296) rotate(-31)">
+          <rect x="-15" y="-9" width="30" height="18" rx="2" fill="#dc9c84" stroke="#f4ece2" strokeWidth="0.7" />
+          <line x1="0" y1="-9" x2="0" y2="9" stroke="#f4ece2" strokeWidth="0.7" />
+        </g>
+
+        {/* Local White Streets */}
+        <g fill="none" strokeLinejoin="round" strokeLinecap="round">
+          <path
+            d="M-15 96 L395 -10 M-15 154 L166 108 M112 22 L152 130 M258 4 L310 132 M28 242 L134 398 M-10 342 L150 288 M222 152 L284 268"
+            stroke="#ddd6c8"
+            strokeWidth="10"
+          />
+          <path
+            d="M-15 96 L395 -10 M-15 154 L166 108 M112 22 L152 130 M258 4 L310 132 M28 242 L134 398 M-10 342 L150 288 M222 152 L284 268"
+            stroke="#ffffff"
+            strokeWidth="7.2"
+          />
+        </g>
+
+        {/* Main Yellow Apple Maps Avenues */}
+        <g fill="none" strokeLinejoin="round" strokeLinecap="round">
+          {/* Xuefu Rd + Dongmen St + Wenyuan Rd */}
+          <path
+            d="M-20 242 L420 72 M78 202 L222 444 M156 346 L420 176 M174 -15 L368 232"
+            stroke="#e0c276"
+            strokeWidth="15"
+          />
+          <path
+            d="M-20 242 L420 72 M78 202 L222 444 M156 346 L420 176 M174 -15 L368 232"
+            stroke="#fde9ab"
+            strokeWidth="11.5"
+          />
+        </g>
+
+        {/* Park Trees */}
+        <g fill="#a4cf96">
+          <circle cx="268" cy="360" r="6" />
+          <circle cx="294" cy="342" r="5" />
+          <circle cx="332" cy="316" r="6" />
+          <circle cx="366" cy="296" r="5.5" />
+          <circle cx="256" cy="404" r="6" />
+          <circle cx="298" cy="412" r="5" />
+          <circle cx="364" cy="346" r="6" />
+          <circle cx="378" cy="422" r="6.5" />
         </g>
       </svg>
-      {mapLabels.map(({ name, x, y, tone }) => (
+      {mapLabels.map(({ name, sub, x, y, tone }) => (
         <span
           key={name}
           className="map-street-label"
@@ -201,6 +256,7 @@ export function SchoolNeighborhood() {
           aria-hidden="true"
         >
           {name}
+          {sub && <small>{sub}</small>}
         </span>
       ))}
     </>

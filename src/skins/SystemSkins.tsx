@@ -3,12 +3,12 @@ import { AudioPlayer, useTrack } from "../audio";
 import { useSkinState } from "../skinState";
 import {
   Calendar,
+  CalendarDays,
   Camera,
   CheckCircle,
   ChevronLeft,
   ChevronRight,
   Clock,
-  Compass,
   Download,
   FileText,
   Folder,
@@ -17,13 +17,17 @@ import {
   Grid,
   Heart,
   Image,
-  Layers,
+  Inbox,
   LockKeyhole,
+  Map as MapIcon,
   MapPin,
+  Mic,
   Music,
   Navigation,
   Phone,
+  Plus,
   Search,
+  Send,
   ShoppingBag,
   SkipForward,
   Star,
@@ -499,32 +503,56 @@ export function CalendarSkin(p: Props) {
   };
   const first = new Date(Date.UTC(year, month, 1)).getUTCDay(),
     days = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
-  const weekday = new Intl.DateTimeFormat("zh-CN", {
-    weekday: "long",
-    timeZone: "UTC",
-  }).format(new Date(Date.UTC(year, month, day)));
   return (
     <div className="catalog-skin native-calendar">
-      <Header p={p} />
+      <header className="calendar-ios-header">
+        <button
+          type="button"
+          className="calendar-back-btn"
+          aria-label="返回"
+          onClick={p.onBack}
+        >
+          <ChevronLeft size={21} />
+          <span>{year}</span>
+        </button>
+        <div className="calendar-month-switcher">
+          <button type="button" aria-label="上个月" onClick={() => move(-1)}>
+            <ChevronLeft size={16} />
+          </button>
+          <h2>
+            {year}年{month + 1}月
+          </h2>
+          <button type="button" aria-label="下个月" onClick={() => move(1)}>
+            <ChevronRight size={16} />
+          </button>
+        </div>
+        <div className="calendar-header-actions">
+          <button
+            type="button"
+            aria-label="查看生日"
+            onClick={countdown ? jumpCountdown : jumpToday}
+          >
+            <Search size={19} />
+          </button>
+          <button
+            type="button"
+            aria-label={p.creator ? "添加日程" : "回到今天"}
+            onClick={p.creator ? p.onAdd : jumpToday}
+          >
+            <Plus size={21} />
+          </button>
+        </div>
+      </header>
       <div className="catalog-scroll calendar-scroll">
         <div className="calendar-surface">
-          <div className="month-title">
-            <button aria-label="上个月" onClick={() => move(-1)}>
-              <ChevronLeft size={20} />
-            </button>
-            <h2>
-              {year}年{month + 1}月
-            </h2>
-            <button aria-label="下个月" onClick={() => move(1)}>
-              <ChevronRight size={20} />
-            </button>
-          </div>
-          <div className="calendar-grid">
+          <div className="calendar-weekdays" aria-hidden="true">
             {["日", "一", "二", "三", "四", "五", "六"].map((t) => (
               <small key={t}>{t}</small>
             ))}
+          </div>
+          <div className="calendar-grid">
             {Array.from({ length: first }, (_, i) => (
-              <span key={"blank" + i} />
+              <span key={"blank" + i} className="calendar-cell-blank" />
             ))}
             {Array.from({ length: days }, (_, i) => {
               const cellDate = `${prefix}-${String(i + 1).padStart(2, "0")}`;
@@ -534,6 +562,7 @@ export function CalendarSkin(p: Props) {
               return (
                 <button
                   className={[
+                    "calendar-day-cell",
                     day === i + 1 ? "selected" : "",
                     isToday ? "is-today" : "",
                     isWeekend ? "is-weekend" : "",
@@ -543,17 +572,14 @@ export function CalendarSkin(p: Props) {
                   key={i}
                   onClick={() => setDay(i + 1)}
                 >
-                  <span>{i + 1}</span>
-                  {hasEvent && <i />}
+                  <span className="calendar-day-num">{i + 1}</span>
+                  {hasEvent && <i className="calendar-day-dot" />}
                 </button>
               );
             })}
           </div>
         </div>
         <div className="calendar-agenda">
-          <h4 className="calendar-agenda-date">
-            {month + 1}月{day}日 · {weekday}
-          </h4>
           {list.map((i) => (
             <button
               className="calendar-event"
@@ -563,7 +589,9 @@ export function CalendarSkin(p: Props) {
               <span className="calendar-event-bar" aria-hidden="true" />
               <div className="calendar-event-copy">
                 <strong>{i.title}</strong>
-                <p>{meta(i, "location", i.body)}</p>
+                {meta(i, "location", i.body) && (
+                  <p>{meta(i, "location", i.body)}</p>
+                )}
               </div>
               <time>
                 {i.time === selectedDate ? "全天" : i.time.slice(-5)}
@@ -571,7 +599,9 @@ export function CalendarSkin(p: Props) {
             </button>
           ))}
           {list.length === 0 && (
-            <div className="calendar-empty">当天没有日程</div>
+            <div className="calendar-empty">
+              {month + 1}月{day}日没有日程
+            </div>
           )}
           {countdown && countdownDays !== null && (
             <button className="calendar-countdown" onClick={jumpCountdown}>
@@ -590,20 +620,20 @@ export function CalendarSkin(p: Props) {
       </div>
       <nav className="calendar-bottom-bar" aria-label="日历导航">
         <button type="button" onClick={jumpToday}>
-          今天
+          <Calendar size={20} />
+          <span>今天</span>
         </button>
         <button type="button" className="active" onClick={jumpToday}>
-          日历
+          <CalendarDays size={20} />
+          <span>日历</span>
         </button>
-        {countdown ? (
-          <button type="button" onClick={jumpCountdown}>
-            {countdown.date.replace("-", "/")}
-          </button>
-        ) : (
-          <button type="button" onClick={() => move(1)}>
-            下月
-          </button>
-        )}
+        <button
+          type="button"
+          onClick={countdown ? jumpCountdown : () => move(1)}
+        >
+          <Inbox size={20} />
+          <span>收件箱</span>
+        </button>
       </nav>
     </div>
   );
@@ -1058,12 +1088,14 @@ function LocationMap({
   onItem,
   find = false,
   schoolNeighborhood = false,
+  onBack,
   onRecenter,
 }: {
   items: Item[];
   onItem: (i: Item) => void;
   find?: boolean;
   schoolNeighborhood?: boolean;
+  onBack?: () => void;
   onRecenter?: () => void;
 }) {
   return (
@@ -1094,13 +1126,23 @@ function LocationMap({
           <rect x="205" y="112" width="42" height="65" rx="7" fill="#bdcfac" />
         </svg>
       )}
+      {!find && onBack && (
+        <button
+          type="button"
+          className="map-floating-back"
+          aria-label="返回"
+          onClick={onBack}
+        >
+          <ChevronLeft size={20} />
+        </button>
+      )}
       {!find && (
-        <div className="map-floating-controls" aria-hidden="true">
-          <span>
-            <Layers size={15} />
+        <div className="map-floating-controls">
+          <span aria-hidden="true">
+            <MapIcon size={16} />
           </span>
-          <span>
-            <Compass size={15} />
+          <span className="map-compass-btn" aria-hidden="true">
+            <Send size={15} />
           </span>
           {onRecenter && (
             <button
@@ -1117,8 +1159,8 @@ function LocationMap({
       {items.map((i, n) => {
         const current = !find && i.folder === "我的位置";
         const category = mapPlaceCategory(i);
-        const left = mapCoordinate(meta(i, "x"), 20 + ((n * 17) % 65), 5, 90);
-        const top = mapCoordinate(meta(i, "y"), 25 + ((n * 13) % 50), 8, 80);
+        const left = mapCoordinate(meta(i, "x"), 20 + ((n * 17) % 65), 8, 88);
+        const top = mapCoordinate(meta(i, "y"), 25 + ((n * 13) % 50), 12, 82);
         return (
           <button
             key={i.id}
@@ -1132,12 +1174,25 @@ function LocationMap({
             style={{ left: `${left}%`, top: `${top}%` }}
             onClick={() => onItem(i)}
           >
-            {find ? (
-              <Avatar name={i.title} />
-            ) : (
-              <MapCategoryIcon category={category} size={current ? 17 : 15} />
+            <span className="map-pin-circle">
+              {find ? (
+                <Avatar name={i.title} />
+              ) : (
+                <MapCategoryIcon category={category} size={current ? 18 : 14} />
+              )}
+            </span>
+            {current && !find && (
+              <span className="map-pin-callout">
+                <strong>{i.title}</strong>
+                {schoolNeighborhood && <small>S City No. 1 High School</small>}
+              </span>
             )}
-            {!find && <span className="map-pin-label">{i.title}</span>}
+            {current && !find && (
+              <span className="map-user-dot" aria-hidden="true" />
+            )}
+            {!find && !current && (
+              <span className="map-pin-label">{i.title}</span>
+            )}
           </button>
         );
       })}
@@ -1156,11 +1211,11 @@ export function MapsSkin(p: Props) {
       : items.filter((i) => mapPlaceCategory(i) === category);
   return (
     <div className="catalog-skin native-maps">
-      <Header p={p} />
       <LocationMap
         items={filtered}
         onItem={p.onItem}
         schoolNeighborhood={schoolNeighborhood}
+        onBack={p.onBack}
         onRecenter={() => {
           setQ("");
           setCategory("全部");
@@ -1168,7 +1223,16 @@ export function MapsSkin(p: Props) {
       />
       <div className="map-sheet">
         <div className="map-sheet-grabber" aria-hidden="true" />
-        <SearchBox value={q} set={setQ} placeholder="搜索地点" />
+        <label className="map-search-field">
+          <Search size={16} />
+          <input
+            aria-label="搜索地点"
+            placeholder="搜索地点"
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+          />
+          <Mic size={16} className="map-search-mic" aria-hidden="true" />
+        </label>
         {schoolNeighborhood && (
           <div className="map-filter-pills" role="group" aria-label="地点分类">
             {categories.map((entry) => (
@@ -1187,6 +1251,7 @@ export function MapsSkin(p: Props) {
           {filtered.map((i) => {
             const placeCategory = mapPlaceCategory(i);
             const distance = mapPlaceDistance(i, origin);
+            const isCurrent = i.folder === "我的位置";
             return (
               <button
                 key={i.id}
@@ -1204,7 +1269,18 @@ export function MapsSkin(p: Props) {
                   <strong>{i.title}</strong>
                   <small>{i.body}</small>
                 </span>
-                {distance && <span className="map-place-dist">{distance}</span>}
+                {distance && (
+                  <span className="map-place-dist">
+                    {isCurrent ? (
+                      <>
+                        <span>当前位置</span>
+                        <small>50米</small>
+                      </>
+                    ) : (
+                      distance
+                    )}
+                  </span>
+                )}
               </button>
             );
           })}
