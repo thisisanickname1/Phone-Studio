@@ -8,27 +8,33 @@ import {
   ChevronLeft,
   ChevronRight,
   Clock,
+  Compass,
   Download,
   FileText,
   Folder,
   Globe,
+  GraduationCap,
   Grid,
   Heart,
   Image,
+  Layers,
   LockKeyhole,
-  LocateFixed,
   MapPin,
   Music,
+  Navigation,
   Phone,
   Search,
+  ShoppingBag,
   SkipForward,
   Star,
   Users,
+  Utensils,
   Wallet,
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { download } from "../io";
 import { itemSchema, safeMedia, type Item } from "../schema";
+import { daysUntilAnnualDate } from "../SystemNotifications";
 import { SchoolNeighborhood } from "./SchoolNeighborhood";
 import {
   Add,
@@ -445,12 +451,24 @@ export function NotesSkin(p: Props) {
     </div>
   );
 }
+function parseIsoDate(value?: string) {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value ?? "");
+  if (!match) return { year: 2026, month: 8, day: 1 };
+  return {
+    year: Number(match[1]),
+    month: Number(match[2]) - 1,
+    day: Number(match[3]),
+  };
+}
+
 export function CalendarSkin(p: Props) {
-  const [month, setMonth] = useState(8),
-    [year, setYear] = useState(2026),
-    [day, setDay] = useState(1);
+  const today = parseIsoDate(p.virtualDate);
+  const [month, setMonth] = useState(today.month),
+    [year, setYear] = useState(today.year),
+    [day, setDay] = useState(today.day);
   const prefix = `${year}-${String(month + 1).padStart(2, "0")}`;
   const selectedDate = `${prefix}-${String(day).padStart(2, "0")}`;
+  const todayDate = p.virtualDate ?? "";
   const list = p.items.filter((i) => i.time.startsWith(selectedDate));
   const move = (d: number) => {
     const date = new Date(Date.UTC(year, month + d, 1));
@@ -458,64 +476,135 @@ export function CalendarSkin(p: Props) {
     setMonth(date.getUTCMonth());
     setDay(1);
   };
+  const jumpToday = () => {
+    setYear(today.year);
+    setMonth(today.month);
+    setDay(today.day);
+  };
+  const countdown = p.lockCountdown;
+  const countdownDays = countdown
+    ? daysUntilAnnualDate(p.virtualDate, countdown.date)
+    : null;
+  const jumpCountdown = () => {
+    if (!countdown) return;
+    const match = /^(\d{2})-(\d{2})$/.exec(countdown.date);
+    if (!match) return;
+    const targetMonth = Number(match[1]) - 1;
+    const targetDay = Number(match[2]);
+    const currentUtc = Date.UTC(today.year, today.month, today.day);
+    const sameYearUtc = Date.UTC(today.year, targetMonth, targetDay);
+    setYear(sameYearUtc < currentUtc ? today.year + 1 : today.year);
+    setMonth(targetMonth);
+    setDay(targetDay);
+  };
   const first = new Date(Date.UTC(year, month, 1)).getUTCDay(),
     days = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
+  const weekday = new Intl.DateTimeFormat("zh-CN", {
+    weekday: "long",
+    timeZone: "UTC",
+  }).format(new Date(Date.UTC(year, month, day)));
   return (
     <div className="catalog-skin native-calendar">
       <Header p={p} />
-      <div className="catalog-scroll">
-        <div className="month-title">
-          <button aria-label="上个月" onClick={() => move(-1)}>
-            <ChevronLeft />
-          </button>
-          <h2>
-            {year} 年 {month + 1} 月
-          </h2>
-          <button aria-label="下个月" onClick={() => move(1)}>
-            <ChevronRight />
-          </button>
+      <div className="catalog-scroll calendar-scroll">
+        <div className="calendar-surface">
+          <div className="month-title">
+            <button aria-label="上个月" onClick={() => move(-1)}>
+              <ChevronLeft size={20} />
+            </button>
+            <h2>
+              {year}年{month + 1}月
+            </h2>
+            <button aria-label="下个月" onClick={() => move(1)}>
+              <ChevronRight size={20} />
+            </button>
+          </div>
+          <div className="calendar-grid">
+            {["日", "一", "二", "三", "四", "五", "六"].map((t) => (
+              <small key={t}>{t}</small>
+            ))}
+            {Array.from({ length: first }, (_, i) => (
+              <span key={"blank" + i} />
+            ))}
+            {Array.from({ length: days }, (_, i) => {
+              const cellDate = `${prefix}-${String(i + 1).padStart(2, "0")}`;
+              const hasEvent = p.items.some((x) => x.time.startsWith(cellDate));
+              const isWeekend = (first + i) % 7 === 0 || (first + i) % 7 === 6;
+              const isToday = cellDate === todayDate;
+              return (
+                <button
+                  className={[
+                    day === i + 1 ? "selected" : "",
+                    isToday ? "is-today" : "",
+                    isWeekend ? "is-weekend" : "",
+                  ]
+                    .filter(Boolean)
+                    .join(" ")}
+                  key={i}
+                  onClick={() => setDay(i + 1)}
+                >
+                  <span>{i + 1}</span>
+                  {hasEvent && <i />}
+                </button>
+              );
+            })}
+          </div>
         </div>
-        <div className="calendar-grid">
-          {["日", "一", "二", "三", "四", "五", "六"].map((t) => (
-            <small key={t}>{t}</small>
-          ))}
-          {Array.from({ length: first }, (_, i) => (
-            <span key={"blank" + i} />
-          ))}
-          {Array.from({ length: days }, (_, i) => (
+        <div className="calendar-agenda">
+          <h4 className="calendar-agenda-date">
+            {month + 1}月{day}日 · {weekday}
+          </h4>
+          {list.map((i) => (
             <button
-              className={day === i + 1 ? "selected" : ""}
-              key={i}
-              onClick={() => setDay(i + 1)}
+              className="calendar-event"
+              key={i.id}
+              onClick={() => p.onItem(i)}
             >
-              {i + 1}
-              {p.items.some((x) =>
-                x.time.startsWith(
-                  `${prefix}-${String(i + 1).padStart(2, "0")}`,
-                ),
-              ) && <i />}
+              <span className="calendar-event-bar" aria-hidden="true" />
+              <div className="calendar-event-copy">
+                <strong>{i.title}</strong>
+                <p>{meta(i, "location", i.body)}</p>
+              </div>
+              <time>
+                {i.time === selectedDate ? "全天" : i.time.slice(-5)}
+              </time>
             </button>
           ))}
+          {list.length === 0 && (
+            <div className="calendar-empty">当天没有日程</div>
+          )}
+          {countdown && countdownDays !== null && (
+            <button className="calendar-countdown" onClick={jumpCountdown}>
+              <span className="calendar-countdown-bar" aria-hidden="true" />
+              <div className="calendar-countdown-copy">
+                <small>倒计时</small>
+                <strong>{countdown.label}</strong>
+              </div>
+              <span className="calendar-countdown-pill">
+                {countdownDays === 0 ? "就是今天" : `还有 ${countdownDays} 天`}
+              </span>
+            </button>
+          )}
+          <Add p={p} label="添加日程" />
         </div>
-        <h4 className="native-section">
-          {month + 1} 月 {day} 日
-        </h4>
-        {list.map((i) => (
-          <button
-            className="calendar-event"
-            key={i.id}
-            onClick={() => p.onItem(i)}
-          >
-            <time>{i.time === selectedDate ? "全天" : i.time.slice(-5)}</time>
-            <div>
-              <strong>{i.title}</strong>
-              <p>{meta(i, "location", i.body)}</p>
-            </div>
-          </button>
-        ))}
-        <Empty items={list} label="当天没有日程" />
-        <Add p={p} label="添加日程" />
       </div>
+      <nav className="calendar-bottom-bar" aria-label="日历导航">
+        <button type="button" onClick={jumpToday}>
+          今天
+        </button>
+        <button type="button" className="active" onClick={jumpToday}>
+          日历
+        </button>
+        {countdown ? (
+          <button type="button" onClick={jumpCountdown}>
+            {countdown.date.replace("-", "/")}
+          </button>
+        ) : (
+          <button type="button" onClick={() => move(1)}>
+            下月
+          </button>
+        )}
+      </nav>
     </div>
   );
 }
@@ -922,16 +1011,60 @@ function mapCoordinate(
   );
 }
 
+type MapCategory = "校园" | "美食" | "小卖部" | "地点";
+
+function mapPlaceCategory(item: Item): MapCategory {
+  if (
+    item.folder === "我的位置" ||
+    /一高|学校|中学|学院/.test(item.title)
+  )
+    return "校园";
+  if (/面|粉|炸串|小吃|餐厅|饭|奶茶|烧烤/.test(item.title + item.body))
+    return "美食";
+  if (/小卖部|便利店|超市|商店/.test(item.title + item.body)) return "小卖部";
+  return "地点";
+}
+
+function MapCategoryIcon({
+  category,
+  size = 16,
+}: {
+  category: MapCategory;
+  size?: number;
+}) {
+  if (category === "校园") return <GraduationCap size={size} />;
+  if (category === "美食") return <Utensils size={size} />;
+  if (category === "小卖部") return <ShoppingBag size={size} />;
+  return <MapPin size={size} />;
+}
+
+function mapPlaceDistance(item: Item, origin?: Item) {
+  if (item.folder === "我的位置") return "当前位置";
+  if (!origin) return "";
+  const ox = Number(meta(origin, "x")),
+    oy = Number(meta(origin, "y")),
+    x = Number(meta(item, "x")),
+    y = Number(meta(item, "y"));
+  if (![ox, oy, x, y].every(Number.isFinite)) return "";
+  const meters = Math.max(
+    40,
+    Math.round((Math.hypot(x - ox, y - oy) * 9.5) / 10) * 10,
+  );
+  return `${meters}米`;
+}
+
 function LocationMap({
   items,
   onItem,
   find = false,
   schoolNeighborhood = false,
+  onRecenter,
 }: {
   items: Item[];
   onItem: (i: Item) => void;
   find?: boolean;
   schoolNeighborhood?: boolean;
+  onRecenter?: () => void;
 }) {
   return (
     <div
@@ -961,8 +1094,29 @@ function LocationMap({
           <rect x="205" y="112" width="42" height="65" rx="7" fill="#bdcfac" />
         </svg>
       )}
+      {!find && (
+        <div className="map-floating-controls" aria-hidden="true">
+          <span>
+            <Layers size={15} />
+          </span>
+          <span>
+            <Compass size={15} />
+          </span>
+          {onRecenter && (
+            <button
+              type="button"
+              className="map-recenter-btn"
+              aria-label="回到我的位置"
+              onClick={onRecenter}
+            >
+              <Navigation size={15} />
+            </button>
+          )}
+        </div>
+      )}
       {items.map((i, n) => {
         const current = !find && i.folder === "我的位置";
+        const category = mapPlaceCategory(i);
         const left = mapCoordinate(meta(i, "x"), 20 + ((n * 17) % 65), 5, 90);
         const top = mapCoordinate(meta(i, "y"), 25 + ((n * 13) % 50), 8, 80);
         return (
@@ -971,6 +1125,7 @@ function LocationMap({
             aria-label={current ? `我的位置 ${i.title}` : `地图位置${i.title}`}
             className="map-pin"
             data-current={current || undefined}
+            data-category={category}
             data-label-align={
               left < 23 ? "start" : left > 77 ? "end" : undefined
             }
@@ -979,10 +1134,8 @@ function LocationMap({
           >
             {find ? (
               <Avatar name={i.title} />
-            ) : current ? (
-              <LocateFixed size={23} />
             ) : (
-              <MapPin size={24} />
+              <MapCategoryIcon category={category} size={current ? 17 : 15} />
             )}
             {!find && <span className="map-pin-label">{i.title}</span>}
           </button>
@@ -993,21 +1146,69 @@ function LocationMap({
 }
 export function MapsSkin(p: Props) {
   const { q, setQ, items } = useContent(p, "地点");
+  const [category, setCategory] = useState<"全部" | MapCategory>("全部");
   const schoolNeighborhood = p.items.some((i) => i.id === "maps-s-city-high");
+  const origin = p.items.find((i) => i.folder === "我的位置");
+  const categories = ["全部", "校园", "美食", "小卖部"] as const;
+  const filtered =
+    category === "全部"
+      ? items
+      : items.filter((i) => mapPlaceCategory(i) === category);
   return (
     <div className="catalog-skin native-maps">
       <Header p={p} />
       <LocationMap
-        items={items}
+        items={filtered}
         onItem={p.onItem}
         schoolNeighborhood={schoolNeighborhood}
+        onRecenter={() => {
+          setQ("");
+          setCategory("全部");
+        }}
       />
       <div className="map-sheet">
+        <div className="map-sheet-grabber" aria-hidden="true" />
         <SearchBox value={q} set={setQ} placeholder="搜索地点" />
+        {schoolNeighborhood && (
+          <div className="map-filter-pills" role="group" aria-label="地点分类">
+            {categories.map((entry) => (
+              <button
+                type="button"
+                key={entry}
+                className={category === entry ? "selected" : ""}
+                onClick={() => setCategory(entry)}
+              >
+                {entry}
+              </button>
+            ))}
+          </div>
+        )}
         <div className="map-places">
-          {items.map((i) => (
-            <Row key={i.id} item={i} onItem={p.onItem} leading={<MapPin />} />
-          ))}
+          {filtered.map((i) => {
+            const placeCategory = mapPlaceCategory(i);
+            const distance = mapPlaceDistance(i, origin);
+            return (
+              <button
+                key={i.id}
+                className="map-place-row"
+                onClick={() => p.onItem(i)}
+              >
+                <span
+                  className="map-place-badge"
+                  data-category={placeCategory}
+                  aria-hidden="true"
+                >
+                  <MapCategoryIcon category={placeCategory} size={15} />
+                </span>
+                <span className="map-place-copy">
+                  <strong>{i.title}</strong>
+                  <small>{i.body}</small>
+                </span>
+                {distance && <span className="map-place-dist">{distance}</span>}
+              </button>
+            );
+          })}
+          <Empty items={filtered} label="没有匹配的地点" />
         </div>
       </div>
     </div>

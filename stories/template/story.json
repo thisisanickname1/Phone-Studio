@@ -862,6 +862,13 @@
         "body": "月考第 3 天",
         "time": "2026-09-26",
         "kind": "event"
+      },
+      {
+        "id": "calendar-birthday-20270101",
+        "title": "生日",
+        "body": "Hamza 生日（01/01）",
+        "time": "2027-01-01",
+        "kind": "event"
       }
     ],
     "clock": [

@@ -1094,6 +1094,7 @@ function AppContent({
               owner={work.phone.owner}
               virtualTime={state.time || work.phone.time}
               virtualDate={state.date ?? work.phone.date}
+              lockCountdown={work.phone.lockCountdown}
               ui={state.ui?.[app.id]}
               onUi={creator ? undefined : onUi}
               name={name}

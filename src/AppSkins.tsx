@@ -31,7 +31,13 @@ import {
   Layers,
   ShoppingBag,
 } from "lucide-react";
-import { resolveMedia, safeMedia, type Item, type UiValue } from "./schema";
+import {
+  resolveMedia,
+  safeMedia,
+  type Item,
+  type UiValue,
+  type Work,
+} from "./schema";
 
 export type SkinProps = {
   ui?: Record<string, UiValue>;
@@ -40,6 +46,7 @@ export type SkinProps = {
   owner?: string;
   virtualTime?: string;
   virtualDate?: string;
+  lockCountdown?: Work["phone"]["lockCountdown"];
   name: string;
   items: Item[];
   contacts?: Pick<SkinProps, "items" | "onItem" | "onAdd">;

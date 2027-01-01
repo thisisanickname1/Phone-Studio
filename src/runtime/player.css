@@ -112,6 +112,9 @@
 .story-runtime [data-immersive] .swipe-unlock {
   bottom: calc(42px + var(--extra-safe-bottom));
 }
+.story-runtime [data-immersive] .wallpaper-custom .swipe-unlock {
+  bottom: calc(64px + var(--extra-safe-bottom));
+}
 .story-runtime [data-immersive] .device-passcode {
   padding-top: calc(106px + var(--extra-safe-top));
 }

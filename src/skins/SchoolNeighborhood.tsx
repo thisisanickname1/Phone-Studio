@@ -16,7 +16,7 @@ const localStreets = [
   "M342 -12 V145 L355 176 V267 L333 330 V405 L360 472",
 ].join(" ");
 
-const buildings = [
+const buildings: [number, number, number, number][] = [
   [13, 21, 24, 15],
   [111, 19, 21, 22],
   [15, 90, 26, 17],
@@ -57,6 +57,12 @@ const buildings = [
   [16, 425, 25, 23],
 ];
 
+const campusBuildings: [number, number, number, number][] = [
+  [187, 217, 40, 12],
+  [176, 233, 13, 41],
+  [227, 233, 15, 16],
+];
+
 const mapLabels = [
   { name: "清水河", x: 24, y: 25, tone: "water" },
   { name: "学府路", x: 48, y: 38.25 },
@@ -69,56 +75,121 @@ export function SchoolNeighborhood() {
   return (
     <>
       <svg viewBox="0 0 400 460" preserveAspectRatio="none" aria-hidden="true">
-        <rect width="400" height="460" fill="#f1eee6" />
+        <rect width="400" height="460" fill="#f2efe9" />
         <path
           d="M0 68 87 61 119 150 110 220 0 249Z M143 72 241 79 242 145 159 144Z M274 180 351 180 351 282 301 294 259 283Z M154 336 285 338 271 404 134 402Z M306 0 H400 V146 H304Z"
-          fill="#eae6db"
+          fill="#eae5db"
         />
         <path
           d="M0 250 111 229 126 280 96 322 90 393 0 393Z M130 414 175 418 178 460 H107Z M361 180 H400 V271 L379 266 360 241Z"
-          fill="#dce9d2"
+          fill="#d3e9c8"
         />
         <path
-          d="M187 211 H249 L250 254 245 289 H168 L170 252Z"
-          fill="#dce8d8"
-          stroke="#c6d7c2"
+          d="M185 210 H250 L252 254 246 290 H167 L169 251Z"
+          fill="#e1ecd8"
+          stroke="#c3d7bc"
+          strokeWidth="1"
         />
-        <path d={river} stroke="#d3e5e0" strokeWidth="35" fill="none" />
-        <path d={river} stroke="#b5d9e4" strokeWidth="27" fill="none" />
+        <path d={river} stroke="#c8e5f4" strokeWidth="36" fill="none" />
+        <path d={river} stroke="#a2d2ee" strokeWidth="26" fill="none" />
         <path
           d="M7 283 60 257 96 245 M65 330 L83 359 54 391 M8 368 36 352 83 359"
           fill="none"
-          stroke="#f8f9f0"
-          strokeWidth="2.5"
+          stroke="#f4f8ee"
+          strokeWidth="2.8"
           strokeLinecap="round"
         />
-        <g fill="#ded9ce" stroke="#d6d1c5" strokeWidth=".6">
+        <g fill="#d5cfc3">
           {buildings.map(([x, y, width, height]) => (
-            <rect key={x + ":" + y} {...{ x, y, width, height }} rx="2" />
+            <rect
+              key={`s:${x}:${y}`}
+              x={x + 1.5}
+              y={y + 3}
+              width={width}
+              height={height}
+              rx="2.2"
+            />
           ))}
         </g>
-        <g fill="#cbd8cb" stroke="#bfcec1">
-          <rect x="187" y="219" width="39" height="11" rx="2" />
-          <rect x="177" y="234" width="13" height="40" rx="2" />
-          <rect x="226" y="234" width="14" height="15" rx="2" />
+        <g fill="#ece7dd" stroke="#d5cfc3" strokeWidth="0.7">
+          {buildings.map(([x, y, width, height]) => (
+            <rect
+              key={`b:${x}:${y}`}
+              x={x}
+              y={y}
+              width={width}
+              height={height}
+              rx="2.2"
+            />
+          ))}
         </g>
-        <rect x="195" y="255" width="44" height="24" rx="11" fill="#d3a89a" />
-        <rect x="199" y="259" width="36" height="16" rx="7" fill="#aac9a4" />
-        <path d="M217 260 V274" stroke="#eaf1e6" />
+        <g fill="#b8ccb6">
+          {campusBuildings.map(([x, y, width, height]) => (
+            <rect
+              key={`cs:${x}:${y}`}
+              x={x + 1.5}
+              y={y + 3}
+              width={width}
+              height={height}
+              rx="2.4"
+            />
+          ))}
+        </g>
+        <g fill="#dbe6d8" stroke="#bccdbc" strokeWidth="0.8">
+          {campusBuildings.map(([x, y, width, height]) => (
+            <rect
+              key={`cb:${x}:${y}`}
+              x={x}
+              y={y}
+              width={width}
+              height={height}
+              rx="2.4"
+            />
+          ))}
+        </g>
+        <rect
+          x="194"
+          y="254"
+          width="46"
+          height="25"
+          rx="12"
+          fill="#d98c7a"
+          stroke="#c87b69"
+          strokeWidth="0.8"
+        />
+        <rect
+          x="198"
+          y="258"
+          width="38"
+          height="17"
+          rx="8"
+          fill="#8cc485"
+          stroke="#e8f3e4"
+          strokeWidth="0.7"
+        />
+        <path d="M217 259 V274" stroke="#eef6eb" strokeWidth="0.8" />
+        <circle
+          cx="217"
+          cy="266.5"
+          r="3.2"
+          fill="none"
+          stroke="#eef6eb"
+          strokeWidth="0.8"
+        />
         <g fill="none" strokeLinejoin="round" strokeLinecap="round">
-          <path d={localStreets} stroke="#ddd9cf" strokeWidth="7" />
-          <path d={localStreets} stroke="#fffdf9" strokeWidth="5" />
-          <path d={mainRoads} stroke="#d7c9aa" strokeWidth="12" />
-          <path d={mainRoads} stroke="#fff8e8" strokeWidth="9" />
+          <path d={localStreets} stroke="#dcd6ca" strokeWidth="7.5" />
+          <path d={localStreets} stroke="#ffffff" strokeWidth="5.2" />
+          <path d={mainRoads} stroke="#e0c788" strokeWidth="12.5" />
+          <path d={mainRoads} stroke="#fdebb4" strokeWidth="9.5" />
         </g>
-        <g fill="#accba7">
-          <circle cx="18" cy="315" r="5" />
-          <circle cx="32" cy="303" r="4" />
-          <circle cx="53" cy="321" r="4" />
-          <circle cx="70" cy="344" r="5" />
-          <circle cx="48" cy="367" r="4" />
-          <circle cx="67" cy="380" r="5" />
-          <circle cx="86" cy="371" r="4" />
+        <g fill="#a6cf9a">
+          <circle cx="18" cy="315" r="5.5" />
+          <circle cx="32" cy="303" r="4.5" />
+          <circle cx="53" cy="321" r="4.5" />
+          <circle cx="70" cy="344" r="5.5" />
+          <circle cx="48" cy="367" r="4.5" />
+          <circle cx="67" cy="380" r="5.5" />
+          <circle cx="86" cy="371" r="4.5" />
         </g>
       </svg>
       {mapLabels.map(({ name, x, y, tone }) => (

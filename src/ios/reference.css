@@ -428,3 +428,9 @@
 .ios18 .wallpaper-custom.is-locked .status-bar {
   color: #111;
 }
+
+/* Keep swipe-to-unlock label safely inside the photo above the white margin */
+.ios18 .wallpaper-custom.is-locked .swipe-unlock {
+  bottom: 64px;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+}
