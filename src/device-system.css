@@ -286,10 +286,10 @@
   display: flex;
   align-items: center;
   flex-direction: column;
-  padding-top: 106px;
+  padding-top: 72px;
 }
 .ios18 .device-passcode > svg {
-  margin-bottom: 22px;
+  margin-bottom: 14px;
 }
 .ios18 .device-passcode h2 {
   font-size: 21px;
@@ -302,7 +302,7 @@
   justify-content: center;
   max-width: 340px;
   flex-wrap: wrap;
-  margin: 25px 0 43px;
+  margin: 18px 0 28px;
 }
 .ios18 .passcode-dots i {
   width: 13px;

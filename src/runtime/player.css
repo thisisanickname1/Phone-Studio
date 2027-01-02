@@ -119,8 +119,8 @@
   bottom: calc(64px + var(--extra-safe-bottom));
 }
 .story-runtime [data-immersive] .device-passcode {
-  padding-top: calc(106px + var(--extra-safe-top));
+  padding-top: calc(72px + var(--extra-safe-top));
 }
 .story-runtime [data-immersive] .pin-footer {
-  bottom: calc(48px + var(--extra-safe-bottom));
+  bottom: calc(54px + var(--extra-safe-bottom));
 }
