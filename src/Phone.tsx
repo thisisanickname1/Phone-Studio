@@ -1123,7 +1123,13 @@ function AppContent({
             />
           ) : nativeDetailApps.has(detailApp) &&
             (!detail.password || unlocks.includes(detail.id)) ? (
-            <NativeDetail app={detailApp} item={detail} back={back} />
+            <NativeDetail
+              app={detailApp}
+              item={detail}
+              items={detailApp === "photos" ? items : undefined}
+              onSelect={detailApp === "photos" ? read : undefined}
+              back={back}
+            />
           ) : (
             <>
               <div className="app-nav">

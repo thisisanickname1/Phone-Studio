@@ -231,13 +231,16 @@ function ContactList(
 }
 export function PhotosSkin(p: Props) {
   const { tab, setTab, q, setQ, items } = useContent(p, "图库");
+  const sortedItems = items
+    .slice()
+    .sort((a, b) => a.time.localeCompare(b.time));
   const [album, setAlbum] = useState("");
   const list =
     tab === "收藏"
-      ? items.filter((i) => i.favorite)
+      ? sortedItems.filter((i) => i.favorite)
       : album
-        ? items.filter((i) => (i.folder || "未分类") === album)
-        : items;
+        ? sortedItems.filter((i) => (i.folder || "未分类") === album)
+        : sortedItems;
   return (
     <div className="catalog-skin native-photos">
       <Header p={p} />

@@ -10,6 +10,7 @@
   position: relative;
 }
 .ios18 .native-detail > .app-nav {
+  position: relative;
   display: flex !important;
   min-height: 44px;
   height: 44px;
@@ -21,6 +22,8 @@
   background: #fafafae8;
 }
 .ios18 .native-detail > .app-nav button {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   gap: 0;
@@ -31,7 +34,13 @@
   padding: 0;
 }
 .ios18 .native-detail > .app-nav strong {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
   font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
 }
 .ios18 .native-detail-scroll {
   flex: 1;
@@ -64,6 +73,9 @@
   color: #bf8500;
 }
 .ios18 .native-detail-toolbar {
+  flex: none;
+  position: relative;
+  z-index: 2;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -89,15 +101,26 @@
 .ios18 .native-photo-stage {
   flex: 1;
   min-height: 0;
+  overflow: hidden;
+  position: relative;
   background: #000;
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   color: white;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
 }
 .ios18 .native-photo-stage > img {
-  width: 100%;
+  max-width: 100%;
   max-height: 100%;
+  width: auto;
+  height: auto;
   object-fit: contain;
+  display: block;
+  pointer-events: none;
+  will-change: transform;
 }
 .ios18 .native-photo-caption {
   padding: 28px;

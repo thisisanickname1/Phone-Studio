@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   ChevronLeft,
   MoreHorizontal,
@@ -27,15 +27,66 @@ export const nativeDetailApps = new Set([
 export function NativeDetail({
   app,
   item,
+  items,
+  onSelect,
   back,
 }: {
   app: string;
   item: Item;
+  items?: Item[];
+  onSelect?: (next: Item) => void;
   back: () => void;
 }) {
   const [favorite, setFavorite] = useState(item.favorite),
     [copied, setCopied] = useState(false),
-    [call, setCall] = useState(false);
+    [call, setCall] = useState(false),
+    [dragX, setDragX] = useState(0);
+  const swipeStart = useRef<{ x: number; y: number; active: boolean }>({
+    x: 0,
+    y: 0,
+    active: false,
+  });
+
+  useEffect(() => {
+    setFavorite(item.favorite);
+    setDragX(0);
+  }, [item.id, item.favorite]);
+
+  const photoList = useMemo(() => {
+    if (app !== "photos" || !items?.length) return [item];
+    return items.slice().sort((a, b) => a.time.localeCompare(b.time));
+  }, [app, items, item]);
+
+  const photoIndex = useMemo(
+    () => photoList.findIndex((p) => p.id === item.id),
+    [photoList, item.id],
+  );
+
+  const stepPhoto = (delta: number) => {
+    if (app !== "photos" || !onSelect || photoIndex < 0) return;
+    const nextIndex = photoIndex + delta;
+    if (nextIndex >= 0 && nextIndex < photoList.length) {
+      onSelect(photoList[nextIndex]);
+    }
+  };
+
+  useEffect(() => {
+    if (app !== "photos" || !onSelect || photoList.length < 2) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "ArrowLeft" && photoIndex > 0) {
+        onSelect(photoList[photoIndex - 1]);
+      } else if (
+        e.key === "ArrowRight" &&
+        photoIndex >= 0 &&
+        photoIndex < photoList.length - 1
+      ) {
+        onSelect(photoList[photoIndex + 1]);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [app, onSelect, photoList, photoIndex]);
+
   const media = resolveMedia(item.media),
     name =
       app === "notes"
@@ -82,9 +133,47 @@ export function NativeDetail({
       )}
       {app === "photos" ? (
         <>
-          <div className="native-photo-stage">
+          <div
+            className="native-photo-stage"
+            onPointerDown={(e) => {
+              if (photoList.length < 2) return;
+              swipeStart.current = { x: e.clientX, y: e.clientY, active: true };
+              e.currentTarget.setPointerCapture?.(e.pointerId);
+            }}
+            onPointerMove={(e) => {
+              if (!swipeStart.current.active) return;
+              const dx = e.clientX - swipeStart.current.x;
+              const dy = e.clientY - swipeStart.current.y;
+              if (Math.abs(dx) > Math.abs(dy)) {
+                const atEdge =
+                  (dx > 0 && photoIndex <= 0) ||
+                  (dx < 0 && photoIndex >= photoList.length - 1);
+                setDragX(atEdge ? dx * 0.25 : dx);
+              }
+            }}
+            onPointerUp={(e) => {
+              if (!swipeStart.current.active) return;
+              const dx = e.clientX - swipeStart.current.x;
+              swipeStart.current.active = false;
+              setDragX(0);
+              if (dx < -45) stepPhoto(1);
+              else if (dx > 45) stepPhoto(-1);
+            }}
+            onPointerCancel={() => {
+              swipeStart.current.active = false;
+              setDragX(0);
+            }}
+          >
             {media ? (
-              <img src={media} alt={item.title} />
+              <img
+                src={media}
+                alt={item.title}
+                draggable={false}
+                style={{
+                  transform: dragX ? `translateX(${dragX}px)` : undefined,
+                  transition: dragX ? "none" : "transform 0.2s ease-out",
+                }}
+              />
             ) : (
               <div className="native-photo-caption">
                 <h2>{item.title}</h2>
